@@ -1,7 +1,6 @@
 <idea-plugin>
     <id>com.alirezaiyan.graphqlnavigator</id>
     <name>GraphQL Navigator</name>
-    <version>1.2.0</version>
     <vendor url="https://alirezaiyan.com">alirezaiyan.com</vendor>
     <description><![CDATA[
         Cmd+click (Go to Declaration) navigation for GraphQL, without needing the GraphQL plugin.
@@ -14,7 +13,6 @@
         Lookups are scoped to the nearest folder holding a schema or GraphQL config, so several schemas in one
         repo stay separate.
     ]]></description>
-    <idea-version since-build="241"/>
     <depends>com.intellij.modules.platform</depends>
     <extensions defaultExtensionNs="com.intellij">
         <gotoDeclarationHandler implementation="com.alirezaiyan.graphqlnavigator.GraphQlGotoDeclarationHandler"/>

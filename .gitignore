@@ -2,3 +2,7 @@ out/
 .DS_Store
 .idea/
 *.iml
+/.intellijPlatform/
+/.gradle/
+/.kotlin/
+/build/

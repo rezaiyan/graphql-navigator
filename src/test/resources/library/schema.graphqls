@@ -1,0 +1,76 @@
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+"""
+Entry points. This description mentions type Author { fake: Field } and must be ignored.
+"""
+type Query {
+  book(id: ID!): Book
+  books(first: Int = 10, filter: BookFilter): BookConnection!
+  search(term: String!): [SearchResult!]!
+  node(id: ID!): Node
+}
+
+type Mutation {
+  addReview(input: ReviewInput!): Review
+}
+
+interface Node {
+  id: ID!
+}
+
+type Book implements Node {
+  id: ID!
+  "The title, as printed"
+  title: String!
+  author: Author
+  reviews(sort: ReviewSort = NEWEST): [Review!]!
+  legacyCode: String @deprecated(reason: "Use id instead")
+}
+
+type Author implements Node {
+  id: ID!
+  name: String!
+  books: [Book!]!
+}
+
+type Review {
+  id: ID!
+  rating: Int!
+  text: String
+}
+
+type BookConnection {
+  edges: [BookEdge]
+  totalCount: Int
+}
+
+type BookEdge {
+  node: Book
+}
+
+union SearchResult = Book | Author
+
+enum ReviewSort {
+  NEWEST
+  TOP
+}
+
+input BookFilter {
+  authorId: ID
+  minRating: Int = 3
+  sort: ReviewSort = TOP
+}
+
+input ReviewInput {
+  bookId: ID!
+  rating: Int!
+}
+
+scalar Date
+
+extend type Author {
+  born: Date
+}
