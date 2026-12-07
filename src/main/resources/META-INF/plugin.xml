@@ -1,0 +1,22 @@
+<idea-plugin>
+    <id>com.alirezaiyan.graphqlnavigator</id>
+    <name>GraphQL Navigator</name>
+    <version>1.2.0</version>
+    <vendor url="https://alirezaiyan.com">alirezaiyan.com</vendor>
+    <description><![CDATA[
+        Cmd+click (Go to Declaration) navigation for GraphQL, without needing the GraphQL plugin.
+        <ul>
+            <li>In <code>.graphql</code>/<code>.gql</code> files: <code>...SomeFragment</code> jumps to its
+                <code>fragment SomeFragment on ...</code>, a field jumps to its definition in the schema
+                (<code>.graphqls</code>), and <code>on Type</code> or a variable type jumps to the type.</li>
+            <li>In schema files: a type or field definition lists its usages; a type reference jumps to the type.</li>
+        </ul>
+        Lookups are scoped to the nearest folder holding a schema or GraphQL config, so several schemas in one
+        repo stay separate.
+    ]]></description>
+    <idea-version since-build="241"/>
+    <depends>com.intellij.modules.platform</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <gotoDeclarationHandler implementation="com.alirezaiyan.graphqlnavigator.GraphQlGotoDeclarationHandler"/>
+    </extensions>
+</idea-plugin>
