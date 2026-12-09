@@ -61,8 +61,10 @@ intellijPlatform {
         token = providers.environmentVariable("PUBLISH_TOKEN")
     }
     pluginVerification {
+        // Oldest supported and newest release only: recommended() pulls ~7 IDEs and fills the CI runner's disk.
         ides {
-            recommended()
+            create(IntelliJPlatformType.IntellijIdeaCommunity, providers.gradleProperty("platformVersion"))
+            create(IntelliJPlatformType.IntellijIdea, "2026.3.1")
         }
     }
 }

@@ -21,7 +21,7 @@ jobs:
       - name: Test and build
         run: ./gradlew test buildPlugin
 
-      - name: Verify compatibility with recommended IDE versions
+      - name: Verify compatibility with oldest and newest IDE
         run: ./gradlew verifyPlugin
 
       - uses: actions/upload-artifact@v4
